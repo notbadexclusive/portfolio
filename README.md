@@ -1,6 +1,6 @@
 # Амир Шамсутдинов
 
-**[Скачать все шесть демо одним файлом](https://github.com/notbadexclusive/portfolio/releases/download/v1.0.0/Portfolio.html)**
+**[Скачать все шесть демо одним файлом](https://github.com/notbadexclusive/portfolio/releases/latest/download/Portfolio.html)**
 
 Скачайте Portfolio.html, откройте в браузере и выберите проект. Установка и доступ в интернет не нужны. Есть вопрос или похожая задача? [Напишите в Telegram](https://t.me/NotBadExclusive) или [по почте](mailto:notbadexclusive@gmail.com).
 
