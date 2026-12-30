@@ -1,0 +1,6 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {selectItems,total}=require('./app.js')
+test('price order and product identity',()=>assert.deepEqual(selectItems(0,1).map(p=>p.i),[2,1,0,3]))
+test('connection filter',()=>assert.deepEqual(selectItems(2,-1).map(p=>p.i),[3,2]))
+test('multiple units and models',()=>assert.equal(total([1,2,0,0]),2070000))

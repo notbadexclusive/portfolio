@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tashkent Explorer · Городские прогулки</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><a href="../index.html#work">← Портфолио</a><strong>Tashkent Explorer</strong><a href="#plan" id="jump">Мой день · 0</a></header>
+<main>
+<section class="hero">
+ <img src="sunset.webp" alt="Вечерний Ташкент в свете заката" fetchpriority="high">
+ <div>
+  <small>Узбекистан · Ташкент</small>
+  <h1>Город пешком</h1>
+  <p>Выберите прогулки и соберите свой маршрут по Ташкенту.</p>
+  <a href="#walks">Выбрать прогулки ↓</a>
+ </div>
+</section>
+<div class="split">
+<section id="walks"><h2>Прогулки</h2>
+ <div class="filters"><div id="topics" aria-label="Темы"></div>
+ <select id="duration" aria-label="Длительность"><option value="0">Любое время</option><option value="60">До 1 часа</option><option value="90">До 1,5 часа</option></select></div>
+ <div id="routes"></div>
+</section>
+<section id="plan"><img src="city.webp" alt="Ташкент на фоне гор"><div class="day"><small>Ваш маршрут</small><h2>Мой день</h2><div id="summary" role="status"></div><ol id="order"></ol><p class="hint">Время указано для прогулок. Добавьте время на переезды и отдых.</p></div></section>
+</div>
+<footer>
+ <p>Учебный гид · Время прогулок указано приблизительно. Перед поездкой уточните режим работы мест.</p>
+ <details>
+ <summary>Авторы фотографий и лицензии</summary>
+ <p>Wikimedia Commons. Фотографии уменьшены, переведены в WebP и кадрированы для страницы.</p>
+ <ul>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Sunset_in_Tashkent.jpg">Закат в Ташкенте · ShNajimova</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Hazrati_Imom_masjidi.jpg">Хаст-Имам · SabirovaNigora</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Milliy_bog%60.jpg">Парк у озера · Yorqulov Husan</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Amir_Temur_Square_in_Tashkent_Uzbekistan_in_October_2024.jpg">Площадь Амира Темура · Tim Adams</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Tashkent_Botanical_garden.jpg">Ботанический сад · MinaUktamova</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Anhor_kanali.jpg">Канал Анхор · Olimidono</a> <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Chorsu_Bazaar%2C_Tashkent.jpg">Базар Чорсу · Chris Shervey</a> <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:2024_Tashkent_Chorsu_Bazar_samsa.jpg">Самса на Чорсу · Прикли</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Tashkent_Uzbekistan_2024.jpg">Панорама Ташкента · Umad~ruwiki</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+ </ul>
+ </details>
+</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budget Lens · Расходы</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><strong><i aria-hidden="true"></i>Budget Lens</strong><a href="../index.html#work">← Портфолио</a></header>
+<main>
+<div class="bar"><div><small>Демо · Суммы в сумах</small><h1>Мои расходы</h1></div><button id="add" class="primary">＋ Расход</button></div>
+<section class="overview">
+ <div class="total"><label>Период <input id="month" type="month" min="2000-01" max="2099-12"></label><h2 id="sum"></h2><span id="info"></span><div id="daily" aria-hidden="true"></div><details><summary>Суммы по дням</summary><div id="breakdown"></div></details></div>
+ <div class="categories"><h3>По категориям</h3><div id="chart"></div></div>
+</section>
+<section class="history">
+ <div class="bar"><h3>Операции</h3><div class="actions"><button id="import">Импорт CSV</button><input type="file" accept=".csv,text/csv" id="file" hidden><button id="export">Экспорт CSV</button></div></div>
+ <p id="message" role="status"></p>
+ <div id="list"></div>
+</section>
+</main>
+<dialog id="panel" aria-labelledby="heading"><form id="form">
+ <div class="bar"><h3 id="heading"></h3><button type="button" id="close" aria-label="Закрыть">×</button></div>
+ <label>Дата<input required type="date" name="date" min="2000-01-01" max="2099-12-31"></label>
+ <label>Сумма в сумах<input required type="number" min="1" max="999999999" step="1" name="amount"></label>
+ <label>Категория<select name="category"></select></label>
+ <label>Описание<input required name="note" maxlength="80" pattern=".*\S.*"></label>
+ <button class="primary">Сохранить</button><button id="remove" type="button">Удалить расход</button>
+</form></dialog>
+<dialog id="confirm" aria-labelledby="question" aria-describedby="detail"><h3 id="question"></h3><p id="detail"></p><form method="dialog" class="actions"><button value="cancel">Отмена</button><button class="primary" value="yes">Подтвердить</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

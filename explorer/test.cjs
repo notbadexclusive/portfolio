@@ -1,0 +1,6 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {choose,total,reorder}=require('./app.js')
+test('Тема и длительность',()=>assert.deepEqual(choose('История',60).map(r=>r[0]),['Старинные улочки']))
+test('Порядок и границы',()=>{assert.deepEqual(reorder([1,2],1,-1),[2,1]);assert.deepEqual(reorder([1,2],0,-1),[1,2])})
+test('Итоговое время',()=>{assert.equal(total([0,1]),150);assert.equal(total([]),0)})
