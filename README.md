@@ -1,23 +1,29 @@
 # Амир Шамсутдинов
 
-**[Открыть портфолио →](https://notbadexclusive.github.io/portfolio/)**
+**[Скачать все шесть демо одним файлом](https://github.com/notbadexclusive/portfolio/releases/download/v1.0.0/Portfolio.html)**
 
-Сайты, сервисы и две игры. Любой пример можно открыть на компьютере или телефоне без регистрации. Чтобы обсудить похожий проект, [напишите в Telegram](https://t.me/NotBadExclusive) или [по почте](mailto:notbadexclusive@gmail.com).
+Скачайте Portfolio.html, откройте в браузере и выберите проект. Установка и доступ в интернет не нужны. Есть вопрос или похожая задача? [Напишите в Telegram](https://t.me/NotBadExclusive) или [по почте](mailto:notbadexclusive@gmail.com).
 
-[![Обложки магазина наушников и гида по Ташкенту](desktop.png)](https://notbadexclusive.github.io/portfolio/)
+| Магазин наушников | Гид по Ташкенту |
+| --- | --- |
+| [![Каталог с фильтрами и корзиной](store/desktop.png)](store/desktop.png) | [![Городские прогулки](explorer/desktop.png)](explorer/desktop.png) |
+| **Заявки в поддержку** | **Учёт расходов** |
+| [![Очередь Relay](servicedesk/desktop.png)](servicedesk/desktop.png) | [![Графики расходов](budget/desktop.png)](budget/desktop.png) |
+| **Искра** | **Звездопад** |
+| [![Головоломка](games/spark-desktop.png)](games/spark-desktop.png) | [![Аркада](games/stars-desktop.png)](games/stars-desktop.png) |
 
 ## Что попробовать
 
-| Открыть демо | Задача | Исходники и описание |
+| Мобильный вид | Задача | Исходники и описание |
 | --- | --- | --- |
-| [Такт](https://notbadexclusive.github.io/portfolio/store/) | Отфильтровать наушники, изменить количество в корзине | [store](store/) |
-| [Ташкент пешком](https://notbadexclusive.github.io/portfolio/explorer/) | Составить маршрут и изменить порядок прогулок | [explorer](explorer/) |
-| [Relay](https://notbadexclusive.github.io/portfolio/servicedesk/) | Создать заявку и перевести её в работу | [servicedesk](servicedesk/) |
-| [Budget Lens](https://notbadexclusive.github.io/portfolio/budget/) | Добавить расход, выгрузить и загрузить CSV | [budget](budget/) |
-| [Искра](https://notbadexclusive.github.io/portfolio/games/#spark) | Подключить все клетки к источнику | [games](games/) |
-| [Звездопад](https://notbadexclusive.github.io/portfolio/games/#stars) | Поймать 12 звёзд и обойти астероиды | [games](games/) |
+| [Такт](store/mobile.png) | Отфильтровать наушники, изменить количество в корзине | [store](store/) |
+| [Ташкент пешком](explorer/mobile.png) | Составить маршрут и изменить порядок прогулок | [explorer](explorer/) |
+| [Relay](servicedesk/mobile.png) | Создать заявку и перевести её в работу | [servicedesk](servicedesk/) |
+| [Budget Lens](budget/mobile.png) | Добавить расход, выгрузить и загрузить CSV | [budget](budget/) |
+| [Искра](games/spark-mobile.png) | Подключить все клетки к источнику | [games](games/) |
+| [Звездопад](games/stars-mobile.png) | Поймать 12 звёзд и обойти астероиды | [games](games/) |
 
-[Чат поддержки](https://notbadexclusive.github.io/portfolio/#assistant) готовит черновик заявки для Relay. Это пример диалога по кнопкам. Внешние сервисы, Telegram и языковые модели к нему не подключены.
+[Чат поддержки](portfolio.js) готовит черновик заявки для Relay. Это пример диалога по кнопкам. Внешние сервисы, Telegram и языковые модели к нему не подключены.
 
 ## Как устроен проект
 
@@ -35,4 +41,4 @@ node --test store/test.cjs explorer/test.cjs servicedesk/test.cjs budget/test.cj
 
 Я выбираю задачи и оцениваю результат. В работе использую Codex и Claude. Код, интерфейсы и проверки подготовлены с помощью ИИ. Это учебные работы.
 
-Фотографии взяты с Unsplash и Wikimedia Commons. Авторы, ссылки и лицензии перечислены внизу [каталога](https://notbadexclusive.github.io/portfolio/store/) и [гида](https://notbadexclusive.github.io/portfolio/explorer/). На обложке кадрированные снимки [C D-X](https://unsplash.com/photos/wireless-headphones-with-yellow-background-oBI4NBP2Lhg) с [Unsplash](https://unsplash.com/license) и [Chris Shervey](https://commons.wikimedia.org/wiki/File:Chorsu_Bazaar%2C_Tashkent.jpg) по [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+Фотографии взяты с Unsplash и Wikimedia Commons. Авторы, ссылки и лицензии перечислены внизу страниц каталога и гида. На обложке кадрированные снимки [C D-X](https://unsplash.com/photos/wireless-headphones-with-yellow-background-oBI4NBP2Lhg) с [Unsplash](https://unsplash.com/license) и [Chris Shervey](https://commons.wikimedia.org/wiki/File:Chorsu_Bazaar%2C_Tashkent.jpg) по [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
