@@ -2,7 +2,8 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tashkent Explorer · Городские прогулки</title>
+<title>Tashkent Explorer · Маршруты, история и рынки Ташкента</title>
+<meta name="description" content="Карта мест Ташкента, история 15 достопримечательностей с источниками и справочник продуктовых рынков и супермаркетов.">
 <link rel="stylesheet" href="style.css">
 <body>
 <header><a href="../index.html#work">← Портфолио</a><strong>Tashkent Explorer</strong><a href="#plan" id="jump">Мой день · 0</a></header>
@@ -11,10 +12,47 @@
  <img src="sunset.webp" alt="Вечерний Ташкент в свете заката" fetchpriority="high">
  <div>
   <small>Узбекистан · Ташкент</small>
-  <h1>Город пешком</h1>
-  <p>Выберите прогулки и соберите свой маршрут по Ташкенту.</p>
-  <a href="#walks">Выбрать прогулки ↓</a>
+  <h1>Ваш маршрут по Ташкенту</h1>
+  <p>Стройте прогулку, узнавайте историю мест и выбирайте рынок за продуктами.</p>
+  <a href="#planner">Открыть карту ↓</a>
  </div>
+</section>
+<nav class="sections" aria-label="Разделы гида"><a href="#planner">Карта</a><a href="#history">История мест</a><a href="#markets">Где купить дешевле</a><a href="#supermarkets">Супермаркеты</a></nav>
+<section id="planner" aria-labelledby="planner-title">
+ <h2 id="planner-title" tabindex="-1">Маршрут по карте</h2>
+ <p class="lead">Выберите откуда и куда, добавьте остановки по пути. <a href="#walks">Готовые прогулки ↓</a></p>
+ <noscript><p>Для карты и маршрута включите JavaScript.</p></noscript>
+ <div class="plan-grid">
+  <div class="mapcol">
+   <div id="map" tabindex="0" role="region" aria-label="Карта Ташкента. Стрелки двигают карту, плюс и минус меняют масштаб.">
+    <div id="tiles" aria-hidden="true"></div>
+    <svg id="lines" aria-hidden="true"><polyline id="straight"/><polyline id="casing"/><polyline id="street"/></svg>
+    <div id="pins"></div>
+    <div class="zoom"><button type="button" id="zoomin" aria-label="Приблизить">+</button><button type="button" id="zoomout" aria-label="Отдалить">−</button><button type="button" id="fit" aria-label="Показать весь маршрут">⤢</button></div>
+    <span id="scale" aria-hidden="true"></span>
+    <span class="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© участники OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Исправить карту</a></span>
+   </div>
+   <p id="legend" class="hint"></p>
+   <p id="mapnote" class="notice" role="status"></p>
+   <div id="picked" hidden></div>
+  </div>
+  <div class="route-panel">
+   <div id="modes" role="group" aria-label="Способ передвижения"><button type="button" data-mode="walk">Пешком</button><button type="button" data-mode="drive">На машине</button></div>
+   <label for="from">Откуда</label><select id="from"></select>
+   <button type="button" id="locate" hidden>Определить меня</button>
+   <label for="to">Куда</label><select id="to"></select>
+   <div id="empty-route"><p class="hint">Маршрут пуст.</p><button type="button" id="example">Пример: Старый город</button></div>
+   <ul id="stops" aria-label="Точки маршрута по порядку"></ul>
+   <div class="tools"><button type="button" id="reverse">Обратно</button><button type="button" id="optimize" title="Старт и финиш не меняются. Расстояния считаются по прямой.">Ближайший порядок</button><button type="button" id="clear">Очистить</button></div>
+   <button type="button" id="build">Построить по улицам</button>
+   <p id="route-status" role="status"></p>
+   <div id="result"></div>
+   <p class="privacy">Кнопка отправляет точки маршрута (и ваше местоположение, если оно выбрано) серверу <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">FOSSGIS / OSRM</a>, который записывает запросы в журнал. Ключ не нужен, доступность не гарантирована.</p>
+   <div id="external"></div>
+  </div>
+ </div>
+ <h3 class="places-title">Места на карте · 15</h3>
+ <ul id="places"></ul>
 </section>
 <div class="split">
 <section id="walks"><h2>Прогулки</h2>
@@ -22,10 +60,43 @@
  <select id="duration" aria-label="Длительность"><option value="0">Любое время</option><option value="60">До 1 часа</option><option value="90">До 1,5 часа</option></select></div>
  <div id="routes"></div>
 </section>
-<section id="plan"><img src="city.webp" alt="Ташкент на фоне гор"><div class="day"><small>Ваш маршрут</small><h2>Мой день</h2><div id="summary" role="status"></div><ol id="order"></ol><p class="hint">Время указано для прогулок. Добавьте время на переезды и отдых.</p></div></section>
+<section id="plan"><img src="city.webp" alt="Ташкент на фоне гор"><div class="day"><small>Ваш маршрут</small><h2>Мой день</h2><div id="summary" role="status"></div><ol id="order"></ol><button type="button" id="daymap" hidden>Места этих прогулок — на карту</button><p class="hint">Время указано для прогулок. Добавьте время на переезды и отдых.</p></div></section>
 </div>
+<section id="history" aria-labelledby="history-title">
+ <h2 id="history-title" tabindex="-1">История 15 мест</h2>
+ <p class="lead">Короткие рассказы с датами и тем, что рассмотреть на месте. Под каждым — источники и их даты.</p>
+ <noscript><p>Для чтения историй включите JavaScript.</p></noscript>
+ <ul id="stories"></ul>
+</section>
+<section id="markets" aria-labelledby="markets-title">
+ <h2 id="markets-title" tabindex="-1">Где купить продукты дешевле</h2>
+ <p class="lead">Собственных замеров на прилавках у нас нет, поэтому рейтинга рынков тоже нет. Есть сторонняя расчётная оценка, отдельно оптовые цены, сведения о рынках и средние по районам.</p>
+ <noscript><p>Для справочника рынков включите JavaScript.</p></noscript>
+ <div id="basket-estimate" class="tips"></div>
+ <details class="tips"><summary>Оптовые цены 29.12.2026 — не розница</summary><div id="wholesale"></div></details>
+ <form id="market-filter" role="search">
+  <label>Найти рынок<input type="search" id="market-query" placeholder="Название или район" autocomplete="off"></label>
+  <label>Тип<select id="market-type"></select></label>
+  <label>Уровень цен<select id="market-tier" aria-describedby="tier-note"></select></label>
+  <button type="reset">Сбросить</button>
+ </form>
+ <p id="tier-note" class="hint"></p>
+ <p id="market-count" class="hint" role="status"></p>
+ <details class="compare"><summary>Сравнить таблицей</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Таблица сравнения рынков"><table><thead><tr><th scope="col">Рынок</th><th scope="col">Тип</th><th scope="col">Район</th><th scope="col">Уровень цен</th><th scope="col">Парковка</th></tr></thead><tbody id="market-rows"></tbody></table></div></details>
+ <ul id="market-list"></ul>
+ <div id="area-prices"></div>
+ <div class="tips"><h3>Советы покупателю</h3><p class="hint">Это общие советы, а не проверенные сведения о конкретных рынках.</p><ul><li>Спрашивайте цену за килограмм и уточняйте сорт.</li><li>До покупки сравните два-три ряда.</li><li>Учитывайте дорогу и парковку: дальняя поездка за малой покупкой может съесть выгоду.</li><li>Простая инфраструктура или следы активной торговли сами по себе не говорят о качестве продуктов: проверяйте свежесть, упаковку и хранение на месте.</li></ul></div>
+</section>
+<section id="supermarkets" aria-labelledby="supermarkets-title">
+ <h2 id="supermarkets-title" tabindex="-1">Супермаркеты</h2>
+ <p class="lead">Альтернатива базару, если хочется быстрее и с ценниками. Сведения на 31.12.2026; режим, оплату и тариф парковки перепроверяйте на месте.</p>
+ <noscript><p>Для списка супермаркетов включите JavaScript.</p></noscript>
+ <p class="hint">Ссылка на официальную карту открывается только по нажатию. Эта страница не запрашивает ваше местоположение для поиска магазина.</p>
+ <ul id="shop-list"></ul>
+ <div class="tips"><h3>Базар или магазин</h3><p class="hint">Общие соображения, не оценка конкретных точек.</p><ul><li>Базар — общение с продавцами, торг, сезонные и штучные покупки.</li><li>Магазин — ценники, кассы и возможность сравнить акции, но в часы пик бывают очереди.</li><li>Дату, хранение и состояние товара проверяйте везде. Держите запас наличных сумов.</li></ul></div>
+</section>
 <footer>
- <p>Учебный гид · Время прогулок указано приблизительно. Перед поездкой уточните режим работы мест.</p>
+ <p>Учебный гид · Время прогулок указано приблизительно. Метки стоят в центре объектов, а не у входа. Перед поездкой проверьте путь, доступ и режим работы мест.</p>
  <details>
  <summary>Авторы фотографий и лицензии</summary>
  <p>Wikimedia Commons. Фотографии уменьшены, переведены в WebP и кадрированы для страницы.</p>
@@ -43,6 +114,9 @@
  </details>
 </footer>
 </main>
+<script src="history.js"></script>
+<script src="markets.js"></script>
+<script src="guide.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

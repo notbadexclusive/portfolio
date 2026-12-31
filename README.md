@@ -2,7 +2,7 @@
 
 Разрабатываю сайты, магазины и игры по индивидуальным запросам. Для поддержки клиентов настрою Telegram-бота или ИИ-помощника.
 
-**[Открыть портфолио в браузере](https://notbadexclusive.github.io/portfolio/)** · [Скачать все шесть демо одним файлом](https://github.com/notbadexclusive/portfolio/releases/latest/download/Portfolio.html)
+**[Открыть портфолио в браузере](https://notbadexclusive.github.io/portfolio/)** · [Скачать все семь демо одним файлом](https://github.com/notbadexclusive/portfolio/releases/latest/download/Portfolio.html)
 
 Нажмите на обложку, чтобы попробовать проект. Обсудить задачу можно [в Telegram](https://t.me/NotBadExclusive) или [по почте](mailto:notbadexclusive@gmail.com).
 
@@ -14,12 +14,14 @@
 | **Искра** | **Звездопад** |
 | [![Головоломка](games/spark-desktop.png)](https://notbadexclusive.github.io/portfolio/games/#spark) | [![Аркада](games/stars-desktop.png)](https://notbadexclusive.github.io/portfolio/games/#stars) |
 
+**Пенобой / Suds & Destroy** — [играть](https://notbadexclusive.github.io/portfolio/penoboy/) · [о проекте](penoboy/README.md)
+
 ## Что попробовать
 
 | Мобильный вид | Задача | Исходники и описание |
 | --- | --- | --- |
 | [Exclusive PC](store/mobile.png) | Подобрать монитор к готовому ПК и скачать смету | [store](store/) |
-| [Ташкент пешком](explorer/mobile.png) | Составить маршрут и изменить порядок прогулок | [explorer](explorer/) |
+| [Гид по Ташкенту](explorer/mobile.png) | Пешие и автомобильные маршруты, история мест, рынки, магазины и парковки | [explorer](explorer/) |
 | [Relay](servicedesk/mobile.png) | Создать заявку и перевести её в работу | [servicedesk](servicedesk/) |
 | [Budget Lens](budget/mobile.png) | Добавить расход, выгрузить и загрузить CSV | [budget](budget/) |
 | [Искра](games/spark-mobile.png) | Подключить все клетки к источнику | [games](games/) |
