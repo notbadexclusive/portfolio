@@ -2,17 +2,17 @@
 
 Разрабатываю сайты, магазины и игры по индивидуальным запросам. Для поддержки клиентов настрою Telegram-бота или ИИ-помощника.
 
-**[Скачать все шесть демо одним файлом](https://github.com/notbadexclusive/portfolio/releases/latest/download/Portfolio.html)**
+**[Открыть портфолио в браузере](https://notbadexclusive.github.io/portfolio/)** · [Скачать все шесть демо одним файлом](https://github.com/notbadexclusive/portfolio/releases/latest/download/Portfolio.html)
 
-Скачайте Portfolio.html, откройте в браузере и выберите проект. Установка и доступ в интернет не нужны. Есть вопрос или похожая задача? [Напишите в Telegram](https://t.me/NotBadExclusive) или [по почте](mailto:notbadexclusive@gmail.com).
+Нажмите на обложку, чтобы попробовать проект. Обсудить задачу можно [в Telegram](https://t.me/NotBadExclusive) или [по почте](mailto:notbadexclusive@gmail.com).
 
 | Techno PC · Магазин комплектующих | Гид по Ташкенту |
 | --- | --- |
-| [![Каталог с фильтрами и корзиной](store/desktop.png)](store/desktop.png) | [![Городские прогулки](explorer/desktop.png)](explorer/desktop.png) |
+| [![Каталог с фильтрами и корзиной](store/desktop.png)](https://notbadexclusive.github.io/portfolio/store/) | [![Городские прогулки](explorer/desktop.png)](https://notbadexclusive.github.io/portfolio/explorer/) |
 | **Заявки в поддержку** | **Учёт расходов** |
-| [![Очередь Relay](servicedesk/desktop.png)](servicedesk/desktop.png) | [![Графики расходов](budget/desktop.png)](budget/desktop.png) |
+| [![Очередь Relay](servicedesk/desktop.png)](https://notbadexclusive.github.io/portfolio/servicedesk/) | [![Графики расходов](budget/desktop.png)](https://notbadexclusive.github.io/portfolio/budget/) |
 | **Искра** | **Звездопад** |
-| [![Головоломка](games/spark-desktop.png)](games/spark-desktop.png) | [![Аркада](games/stars-desktop.png)](games/stars-desktop.png) |
+| [![Головоломка](games/spark-desktop.png)](https://notbadexclusive.github.io/portfolio/games/#spark) | [![Аркада](games/stars-desktop.png)](https://notbadexclusive.github.io/portfolio/games/#stars) |
 
 ## Что попробовать
 
@@ -29,7 +29,7 @@
 
 ## Как устроен проект
 
-В корне находятся главная страница, [стили](portfolio.css) и [сценарий чата и фильтров](portfolio.js). В каждой папке проекта есть своя страница, описание и тесты. Всё работает на HTML, CSS и JavaScript без сборки. Для локального просмотра скачайте архив репозитория, распакуйте и откройте `index.html`.
+В корне находятся главная страница, [стили](portfolio.css) и [сценарий чата и фильтров](portfolio.js). В папках веб-проектов находятся страницы, описания и тесты. Пример Telegram-бота запускается отдельно на Node.js. Всё работает на HTML, CSS и JavaScript без сборки. Для локального просмотра скачайте архив репозитория, распакуйте и откройте `index.html`.
 
 На компьютере с Node.js 24 из корня проекта выполните
 
