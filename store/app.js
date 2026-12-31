@@ -1,10 +1,10 @@
 'use strict'
 // Данные и фотографии статические. Любые пользовательские фильтры применяются локально.
 const labels = {
-  monitor:['Мониторы','Monitorlar'],screen:['Монитор','Monitor'],custom:['Конфигурация Амира','Amir konfiguratsiyasi'],fullKit:['Полный комплект','To‘liq to‘plam'],onlyTower:['Только системный блок','Faqat tizim bloki'],
+  monitor:['Мониторы','Monitorlar'],screen:['Монитор','Monitor'],custom:['Состав сборки','Kompyuter tarkibi'],fullKit:['Полный комплект','To‘liq to‘plam'],onlyTower:['Только системный блок','Faqat tizim bloki'],
   tower:['Системный блок','Tizim bloki'],towerPrice:['За системный блок','Tizim bloki narxi'],kitPrice:['За весь комплект','To‘plam narxi'],devices:['Монитор и периферия','Monitor va qurilmalar'],devicesPrice:['За три устройства','Uchta qurilma narxi'],
   vat:['Цены примерные. Корпус и память указаны без НДС.','Narxlar taxminiy. Korpus va xotira narxlari QQSsiz.'],illustration:['Фото для примера.','Rasm namuna sifatida berilgan.'],
-  'build-hero':['Полный комплект · 240 Гц','To‘liq to‘plam · 240 Hz'],inBox:['MSI 27″ QHD · Logitech G402 · Bloody B120N','MSI 27″ QHD · Logitech G402 · Bloody B120N'],configure:['Выбрать комплект →','To‘plamni tanlash →'],
+  'build-hero':['Полный комплект · 240 Гц','To‘liq to‘plam · 240 Hz'],inBox:['MSI 27″ QHD · Logitech G402 · Bloody B120N','MSI 27″ QHD · Logitech G402 · Bloody B120N'],configure:['Настроить комплект →','To‘plamni sozlash →'],
   'build-office':['Для учёбы и работы','O‘qish va ish uchun'],'build-economy':['Игры в Full HD','Full HD o‘yinlar'],'build-gaming':['Для игр в QHD','QHD o‘yinlar'],'build-4k':['Игры в 4K','4K o‘yinlar'],
   all:['Все товары','Barcha tovarlar'], pc:['Готовые ПК','Tayyor kompyuterlar'], cpu:['Процессоры','Protsessorlar'],
   gpu:['Видеокарты','Videokartalar'], ram:['ОЗУ','Tezkor xotira'], ssd:['SSD','SSD'], hdd:['HDD','HDD'],
@@ -182,7 +182,7 @@ function startShop(){
  }
  function configure(p){
   const options=products.filter(x=>x.baseId===p.baseId)
-  const line=x=>'<li><span>'+esc(x.name)+'</span><b>'+money(x.price)+'</b></li>'
+  const line=x=>'<li><span>'+esc(Kit.deviceName(x,lang))+'</span><b>'+money(x.price)+'</b></li>'
   const subtotal=(name,n)=>'<div class="kitSum"><strong>'+name+'</strong><b>'+money(n)+'</b></div>'
   const selector='<div class="switches">'+[false,true].map(mode=>'<button data-mode="'+(mode?'tower':'full')+'" aria-pressed="'+(p.towerOnly===mode)+'">'+t(mode?'onlyTower':'fullKit')+'</button>').join('')+'</div>'
   const displays=options.filter(x=>!x.towerOnly)

@@ -133,13 +133,30 @@ test('describe lists a full kit in Russian and a tower in both languages', () =>
   const { product, monitors } = fixture();
   const [full, tower] = Kit.options(product, monitors);
   const parts = ['Case — 500000 UZS', 'CPU — 2000000 UZS', 'GPU — 4000000 UZS'];
-  const ru = [...parts, 'Системный блок — 6500000 UZS', 'Цены корпуса и памяти указаны без НДС.'];
-  const uz = [...parts, 'Tizim bloki — 6500000 UZS', 'Korpus va xotira narxlari QQSsiz.'];
-  const rest = ['Mouse — 100000 UZS', 'Keyboard — 200000 UZS', 'Monitor A — 1500000 UZS'];
-  assert.equal(Kit.describe(full, 0, money), [...ru, ...rest, 'Итого за один комплект — 8300000 UZS'].join('\n'));
-  assert.equal(Kit.describe(full, 1, money), [...uz, ...rest, 'Bitta to‘plam uchun jami — 8300000 UZS'].join('\n'));
-  assert.equal(Kit.describe(tower, 0, money), [...ru, 'Итого за один системный блок — 6500000 UZS'].join('\n'));
-  assert.equal(Kit.describe(tower, 1, money), [...uz, 'Bitta tizim bloki uchun jami — 6500000 UZS'].join('\n'));
+  const ru = [...parts, 'Системный блок — 6500000 UZS'];
+  const uz = [...parts, 'Tizim bloki — 6500000 UZS'];
+  const rest = ['Mouse — 100000 UZS', 'Keyboard — 200000 UZS'];
+  const vat = ['Корпус и оперативная память вошли в этот итог без НДС.', 'Bu jami summaga korpus va tezkor xotira QQSsiz kiritilgan.'];
+  assert.equal(Kit.describe(full, 0, money), [...ru, ...rest, 'Монитор Monitor A — 1500000 UZS', 'Итого за один комплект — 8300000 UZS', vat[0]].join('\n'));
+  assert.equal(Kit.describe(full, 1, money), [...uz, ...rest, 'Monitor Monitor A — 1500000 UZS', 'Bitta to‘plam uchun jami — 8300000 UZS', vat[1]].join('\n'));
+  assert.equal(Kit.describe(tower, 0, money), [...ru, 'Итого за один системный блок — 6500000 UZS', vat[0]].join('\n'));
+  assert.equal(Kit.describe(tower, 1, money), [...uz, 'Bitta tizim bloki uchun jami — 6500000 UZS', vat[1]].join('\n'));
+});
+
+test('describe labels the real devices with every monitor and in any order', () => {
+  const inventory = require('./data.js');
+  const product = inventory.find(item => item.id === 'build-hero');
+  const monitors = inventory.filter(item => item.category === 'monitor');
+  const reversed = { ...product, kit: { ...product.kit, extras: [...product.kit.extras].reverse() } };
+  const labels = [['Мышь', 'Клавиатура', 'Монитор'], ['Sichqoncha', 'Klaviatura', 'Monitor']];
+  for (const source of [product, reversed]) for (const item of Kit.options(source, monitors)) {
+    labels.forEach(([mouse, keyboard, monitor], lang) => {
+      const lines = Kit.describe(item, lang, money).split('\n');
+      const devices = [mouse + ' Logitech G402 Hyperion Fury — 538000 UZS', keyboard + ' Bloody B120N — 289000 UZS'];
+      for (const line of devices) assert.equal(lines.includes(line), !item.towerOnly);
+      if (item.display) assert.ok(lines.includes(monitor + ' ' + item.display.name + ' — ' + money(item.display.price)));
+    });
+  }
 });
 
 test('describe is pure, leaks no metadata and rejects bad arguments', () => {

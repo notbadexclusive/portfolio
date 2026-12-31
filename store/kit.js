@@ -2,9 +2,11 @@ const Kit = (() => {
   'use strict';
   const ID = /^[a-z0-9][a-z0-9-]*$/;
   const TEXT = [
-    { tower: 'Системный блок', vat: 'Цены корпуса и памяти указаны без НДС.', full: 'Итого за один комплект', only: 'Итого за один системный блок' },
-    { tower: 'Tizim bloki', vat: 'Korpus va xotira narxlari QQSsiz.', full: 'Bitta to‘plam uchun jami', only: 'Bitta tizim bloki uchun jami' }
+    { tower: 'Системный блок', mouse: 'Мышь', keyboard: 'Клавиатура', monitor: 'Монитор', vat: 'Корпус и оперативная память вошли в этот итог без НДС.', full: 'Итого за один комплект', only: 'Итого за один системный блок' },
+    { tower: 'Tizim bloki', mouse: 'Sichqoncha', keyboard: 'Klaviatura', monitor: 'Monitor', vat: 'Bu jami summaga korpus va tezkor xotira QQSsiz kiritilgan.', full: 'Bitta to‘plam uchun jami', only: 'Bitta tizim bloki uchun jami' }
   ];
+  // Matched by model name, so the order of extras does not matter. Unknown models keep a plain name.
+  const DEVICES = new Map([['Logitech G402 Hyperion Fury', 'mouse'], ['Bloody B120N', 'keyboard']]);
   const check = (ok, message) => { if (!ok) throw new TypeError('Kit: ' + message); };
   const isKit = product => product != null && product.kit != null;
   const clone = value => Array.isArray(value) ? value.map(clone)
@@ -73,6 +75,11 @@ const Kit = (() => {
     return result;
   }
 
+  function deviceName(item, lang) {
+    const key = item.category === 'monitor' ? 'monitor' : DEVICES.get(item.name);
+    return key ? TEXT[lang][key] + ' ' + item.name : item.name;
+  }
+
   function describe(product, lang, money) {
     if (!isKit(product)) return '';
     check(lang === 0 || lang === 1, 'invalid language');
@@ -80,12 +87,14 @@ const Kit = (() => {
     check(Array.isArray(product.lines), 'expand the kit before describing it');
     const text = TEXT[lang];
     const row = (name, price) => name + ' — ' + money(price);
-    const rows = product.lines.map(item => row(item.name, item.price));
-    const count = product.kit.tower.length;
-    return [...rows.slice(0, count), row(text.tower, product.towerPrice), text.vat,
-      ...rows.slice(count), row(product.towerOnly ? text.only : text.full, product.price)].join('\n');
+    const labeled = item => row(deviceName(item, lang), item.price);
+    const { tower, extras } = product.kit;
+    const devices = product.towerOnly ? []
+      : [...extras.map(labeled), labeled(product.display)];
+    return [...tower.map(item => row(item.name, item.price)), row(text.tower, product.towerPrice),
+      ...devices, row(product.towerOnly ? text.only : text.full, product.price), text.vat].join('\n');
   }
 
-  return Object.freeze({ options, expand, describe });
+  return Object.freeze({ options, expand, describe, deviceName });
 })();
 if (typeof module !== 'undefined') module.exports = Kit;
