@@ -6,7 +6,7 @@
 
 Нажмите на обложку, чтобы попробовать проект. Обсудить задачу можно [в Telegram](https://t.me/NotBadExclusive) или [по почте](mailto:notbadexclusive@gmail.com).
 
-| ZoR PC · Магазин комплектующих | Гид по Ташкенту |
+| Exclusive PC · Магазин комплектующих | Гид по Ташкенту |
 | --- | --- |
 | [![Каталог с фильтрами и корзиной](store/desktop.png)](https://notbadexclusive.github.io/portfolio/store/) | [![Городские прогулки](explorer/desktop.png)](https://notbadexclusive.github.io/portfolio/explorer/) |
 | **Заявки в поддержку** | **Учёт расходов** |
@@ -18,7 +18,7 @@
 
 | Мобильный вид | Задача | Исходники и описание |
 | --- | --- | --- |
-| [ZoR PC](store/mobile.png) | Подобрать монитор к готовому ПК и скачать смету | [store](store/) |
+| [Exclusive PC](store/mobile.png) | Подобрать монитор к готовому ПК и скачать смету | [store](store/) |
 | [Ташкент пешком](explorer/mobile.png) | Составить маршрут и изменить порядок прогулок | [explorer](explorer/) |
 | [Relay](servicedesk/mobile.png) | Создать заявку и перевести её в работу | [servicedesk](servicedesk/) |
 | [Budget Lens](budget/mobile.png) | Добавить расход, выгрузить и загрузить CSV | [budget](budget/) |

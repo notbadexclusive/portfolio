@@ -82,7 +82,7 @@ if(typeof document!=='undefined')startShop()
 
 function startShop(){
  const $=id=>document.getElementById(id)
- const memory={get(k){try{return localStorage.getItem('zor-demo.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('zor-demo.'+k,v)}catch{}}}
+ const memory={get(k){try{return localStorage.getItem('exclusive-demo.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('exclusive-demo.'+k,v)}catch{}}}
  let lang=memory.get('lang')==='uz'?1:0, category='all', facet='', slide=0, compared=[], timer
  const products=Kit.expand(inventory)
  const cart=validate(products,memory.get('cart'))
@@ -236,9 +236,9 @@ function startShop(){
  function save(){
   const date=new Date().toISOString().slice(0,10)
   const lines=chosen().map(p=>(p.kit?variantName(p)+'\n'+Kit.describe(p,lang,money):p.name+' ('+p.specs.join(', ')+')')+'\n'+cart[p.id]+' × '+money(p.price)+' = '+money(cart[p.id]*p.price))
-  const text=['ZoR PC   /   '+t('quote')+'   /   '+date,...lines,t('total')+'   '+money(total(products,cart)),...alerts(),t('disclaimer')].join('\r\n\r\n')
+  const text=['Exclusive PC   /   '+t('quote')+'   /   '+date,...lines,t('total')+'   '+money(total(products,cart)),...alerts(),t('disclaimer')].join('\r\n\r\n')
   const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}))
-  const a=document.createElement('a');a.href=url;a.download='ZoR-PC-'+date+'.txt'
+  const a=document.createElement('a');a.href=url;a.download='Exclusive-PC-'+date+'.txt'
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(url),10000)
  }

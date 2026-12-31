@@ -1,4 +1,4 @@
-# ZoR PC
+# Exclusive PC
 
 [Витрина](desktop.png) · [На телефоне](mobile.png) · [Каталог](data.js) · [Интерфейс и логика](app.js) · [Тесты](test.cjs)
 

@@ -95,7 +95,7 @@ dd{font-weight:600;text-align:right}.note{margin:14px 0}.compareGrid{display:fle
 @media(max-width:360px){.top span:after{content:'Демо'}.top span:lang(uz):after{content:'Demo'}}
 
 /* Full setup, itemized pricing and a replaceable screen. */
-#home{letter-spacing:-.035em;font-size:36px}
+#home{letter-spacing:-.035em;font-size:36px;white-space:nowrap}
 #home i{margin-left:5px}
 #hero h1{letter-spacing:0;line-height:1.04;font-kerning:none;word-spacing:.012em;font-size:clamp(40px,4.95vw,72px)}
 [data-show] strong,.compareGrid h3,#dialogtitle{letter-spacing:-.017em;font-kerning:none}
@@ -144,11 +144,12 @@ dd{font-weight:600;text-align:right}.note{margin:14px 0}.compareGrid{display:fle
 .kitFinal small{display:block;margin-bottom:4px;font-size:13px}
 .kitDialog .note{font-size:13px;line-height:1.35}
 @media(max-width:850px){
+ #home{font-size:29px}
  .kitDetails{grid-template-columns:1fr;gap:4px}.kitInfo img{width:100px;height:76px}
  #hero h1{font-size:clamp(36px,5.35vw,45px)}
 }
 @media(max-width:680px){
- #home{font-size:29px}#hero h1{font-size:clamp(26px,8.45vw,47px)}
+ #home{font-size:clamp(20px,6.5vw,29px)}#hero h1{font-size:clamp(26px,8.45vw,47px)}
  #hero[data-slide="build-hero"] #heroImage{width:100%;object-position:56% 50%}
  #hero[data-slide="build-hero"]:before{background:linear-gradient(90deg,#0d0825eb,#130d32a3 68%,#12072b40),linear-gradient(0deg,#110c26bc,transparent 58%)}
  #hero[data-slide="build-hero"] .promo{padding:23px 6% 60px}
@@ -170,7 +171,7 @@ dd{font-weight:600;text-align:right}.note{margin:14px 0}.compareGrid{display:fle
  .kitFinal .primary svg{display:none}.kitFinal small{font-size:12px}
  .kitDialog .head{padding:10px 14px}
 }
-@media(max-width:360px){#home{font-size:25px}.step{right:11px;gap:5px}.step button{width:36px;height:36px;min-height:36px}.kitDetails li,.kitSum{font-size:12px}}
+@media(max-width:360px){#home{font-size:clamp(20px,6.5vw,29px)}.step{right:11px;gap:5px}.step button{width:36px;height:36px;min-height:36px}.kitDetails li,.kitSum{font-size:12px}}
 
 .displayPreview{margin:14px 0 5px}.displayPreview img{width:100%;height:157px;object-fit:cover;object-position:center 52%;border-radius:11px}.displayPreview figcaption{font-size:13px;color:var(--muted);text-align:center}
 @media(min-width:1311px) and (max-width:1380px){.categories button{padding-inline:6px}.categories{gap:5px}}
