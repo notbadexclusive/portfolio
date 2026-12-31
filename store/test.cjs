@@ -3,14 +3,15 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const list=require('./data.js')
 const {search,conflicts,change,total,validate,generation}=require('./app.js')
 const lookup=id=>list.find(p=>p.id===id)
+const kit=require('./kit.js')
 test('Every item has a unique photo, credit, price and structured specs',()=>{
- assert.equal(list.length,24)
+ assert.equal(list.length,34)
  assert.equal(new Set(list.map(p=>p.id)).size,list.length)
  assert.equal(new Set(list.map(p=>p.url)).size,list.length)
  for(const p of list){
   assert.ok(/^[\w-]+$/.test(p.id)&&p.author&&p.license&&Number.isInteger(p.price)&&p.price>0)
   assert.ok(/^https:/.test(p.url)&&/^https:/.test(p.licenseUrl))
-  assert.equal(p.specs.length,p.category==='pc'?5:3)
+  assert.equal(p.specs.length,p.category==='pc'?5:p.category==='monitor'?4:3)
   const photo=fs.readFileSync(path.join(__dirname,'photos',p.id+'.webp'))
   assert.equal(photo.toString('ascii',8,12),'WEBP')
  }
@@ -56,4 +57,15 @@ test('Board checks distinguish socket generations, DIMM and SO-DIMM',()=>{
 test('Generation search is limited to matching CPUs in Russian and Uzbek',()=>{
  for(const q of ['8 поколение','8-е поколение','8-avlod','i5 8 поколения'])assert.deepEqual(search(list,q).map(x=>x.id),['cpu-8500'])
  assert.deepEqual(search(list,'11-е поколение').map(x=>x.id),['cpu-11400'])
+})
+
+test('The complete setup and monitor prices agree with the parts list',()=>{
+ const builds=kit.expand(list).filter(p=>p.kit)
+ assert.equal(builds.length,6)
+ assert.equal(builds[0].price,18393960)
+ assert.equal(builds[1].price,14967960)
+ for(const b of builds)assert.equal(b.price,14967960+(b.display?827000+lookup(b.display.id).price:0))
+ assert.equal(search(list,'G402')[0].id,'build-hero')
+ assert.equal(search(list,'240 Гц монитор').length,1)
+ assert.equal(search(list,'B120N')[0].id,'build-hero')
 })

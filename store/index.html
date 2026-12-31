@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Techno PC — компьютеры и комплектующие</title>
+<title>ZoR PC — компьютеры и комплектующие</title>
 <meta name="description" content="Демо магазина компьютеров. Выберите готовую сборку, сравните видеокарты, процессоры и память, сохраните смету.">
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
+<script defer src="kit.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -15,6 +16,7 @@
  <symbol id="bars" viewBox="0 0 24 24"><path d="M5 20v-8m7 8V4m7 16V8" stroke-width="3"/></symbol>
  <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></symbol>
+ <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
  <symbol id="tower" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M9 6h6"/></symbol>
  <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
  <symbol id="video" viewBox="0 0 24 24"><path d="M2 4v16M2 6h20v11H2m4 3h7"/><circle cx="8" cy="11.5" r="3"/><circle cx="16.5" cy="11.5" r="3"/></symbol>
@@ -30,7 +32,7 @@
  <button id="lang" type="button">O‘zbekcha</button>
  </div></div>
  <div class="wrap menu">
- <button id="home" aria-label="Techno PC"><strong>TECHNO<i>PC</i></strong></button>
+ <button id="home" aria-label="ZoR PC"><strong>ZoR <i>PC</i></strong></button>
  <form role="search" id="search"><input id="q" type="search" maxlength="100" autocomplete="off"><button><svg><use href="#glass"/></svg></button></form>
  <button id="compare"><svg><use href="#bars"/></svg><span data-text="compare"></span><b>0</b></button>
  <button id="bag"><svg><use href="#cart"/></svg><span data-text="bag"></span><b>0</b></button>
@@ -40,7 +42,7 @@
  <section class="hero" id="hero">
   <img id="heroImage" alt="">
   <div class="promo"><div class="eyebrow" id="tag"></div>
-  <h1></h1><p id="parts"></p>
+  <h1></h1><p id="parts"></p><p id="inBox"></p>
   <div class="offer"><b class="price" id="from"></b><button class="primary" id="feature"></button></div></div>
   <div id="slides"></div>
   <div class="step"><button id="prev">←</button><button id="next">→</button></div>

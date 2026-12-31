@@ -1,4 +1,4 @@
-/* Серебристая витрина, жёлтый ценник и малиновое действие из исходного каталога. */
+/* Серебристая витрина, жёлтый ценник и малиновое действие. */
 :root{--bg:#f2f3f7;--ink:#191932;--muted:#5e6176;--line:#dcdeea;--pink:#b8146e;--dark:#211e3c;--tag:#ffda22;--round:18px;--font:"Segoe UI",Arial,sans-serif;scroll-padding-top:12px}
 *{box-sizing:border-box}body,h1,h2,h3,p,dd{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);padding-bottom:65px}
 button,input,select{font:inherit;color:inherit;border:0}button,select{cursor:pointer;touch-action:manipulation}
@@ -19,7 +19,7 @@ header{background:white}.top{color:#565776;background:#ebeaf2;font-size:13px;fon
 .hero[data-slide=arc] #heroImage{object-position:center 48%;width:55%}.hero[data-slide=arc]:before{background:linear-gradient(90deg,#110c26 33%,#110c26 45%,#110c2644 69%,#110c2600)}
 .promo{padding:45px 5% 77px}.eyebrow,.meta{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
 .eyebrow{display:flex;align-items:center;gap:10px;color:#f6efff}.eyebrow:before{content:"";width:25px;height:3px;background:#ff58a6}
-h1{font:bold 76px/.99 Arial,sans-serif;font-size:clamp(46px,5.4vw,78px);letter-spacing:-.065em;margin:16px 0 10px}
+h1{font:bold 76px/1.04 Arial,sans-serif;font-size:clamp(46px,5.4vw,78px);letter-spacing:0;margin:16px 0 10px}
 #parts{font-size:clamp(16px,1.4vw,20px);color:#ddd9f2;font-weight:500;white-space:pre-wrap}
 .offer{gap:18px;margin-top:29px}.price{font:bold 22px/1.25 Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap;background:var(--tag);color:#191830;display:inline-block;border-radius:6px;padding:4px 9px;width:max-content}
 #from{font-size:clamp(24px,2.2vw,33px);padding:5px 13px;transform:rotate(-2deg)}
@@ -93,3 +93,85 @@ dd{font-weight:600;text-align:right}.note{margin:14px 0}.compareGrid{display:fle
 #parts span{display:inline-block}#parts span+span:before{content:' / ';color:#b5aaca;padding:0 4px}
 @media(max-width:680px){#parts{max-width:none;font-size:clamp(12px,3.2vw,16px)}#parts span+span:before{padding:0 2px}#parts span:last-child{display:block}#parts span:last-child:before{content:none}.top span:after{content:'Демо · Цены примерные';font-size:11px}.top span:lang(uz):after{content:'Demo · Taxminiy narxlar';font-size:11px}}
 @media(max-width:360px){.top span:after{content:'Демо'}.top span:lang(uz):after{content:'Demo'}}
+
+/* Full setup, itemized pricing and a replaceable screen. */
+#home{letter-spacing:-.035em;font-size:36px}
+#home i{margin-left:5px}
+#hero h1{letter-spacing:0;line-height:1.04;font-kerning:none;word-spacing:.012em;font-size:clamp(40px,4.95vw,72px)}
+[data-show] strong,.compareGrid h3,#dialogtitle{letter-spacing:-.017em;font-kerning:none}
+#hero[data-slide="build-hero"] #heroImage{width:68%;object-position:center 54%}
+#hero[data-slide="build-hero"]:before{background:linear-gradient(90deg,#110c26 24%,#110c26dd 39%,#110c2638 63%,transparent 85%),linear-gradient(0deg,#0d081bab,transparent 35%)}
+#slides{gap:5px}#slides button{width:24px}
+#slides [aria-pressed=true]:after{background:var(--tag)}
+#slides button:focus-visible{outline-color:white}
+#hero .eyebrow{letter-spacing:1.7px}
+#hero .offer{flex-wrap:wrap}
+#inBox{margin-top:5px;font-size:15px;color:#e8e1fc;line-height:1.35}
+#inBox:empty{display:none}
+#hero[data-slide="build-hero"] .offer{margin-top:20px}
+#hero[data-slide="build-hero"] .promo{padding-top:37px;padding-bottom:72px}
+[data-category="pc"] .photo img,[data-category="monitor"] .photo img{object-fit:cover}
+.categories button{padding-inline:8px;font-size:13px;gap:6px}
+@media(min-width:681px) and (max-width:1310px){
+ .categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .categories button{padding-inline:4px}
+}
+@media(min-width:1311px){
+ .categories{flex-wrap:nowrap;gap:6px}
+ .categories button{white-space:nowrap}
+ .categories:lang(uz) button{font-size:12px;gap:4px;padding-inline:5px}
+}
+.kitDialog{width:min(94%,930px)}
+.kitDialog #body{padding:0 24px}
+.kitInfo{display:flex;align-items:center;gap:18px;margin:17px 0}
+.kitInfo img{width:130px;height:86px;object-fit:cover;border-radius:11px}
+.kitInfo .meta{margin:0 0 4px}
+.kitInfo small,.monitorChoice,.kitFinal small{color:var(--muted)}
+.switches{display:flex;gap:5px;background:#f0eff6;border-radius:12px;padding:4px;margin-bottom:15px}
+.switches button{padding:7px 14px;flex:1;font-size:15px}
+.switches [aria-pressed=true]{background:var(--dark);color:white}
+.monitorChoice{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;margin-bottom:12px}
+.monitorChoice select{flex:1;color:var(--ink);min-width:0}
+.kitDetails{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.kitDetails>section{min-width:0}
+.kitDetails>section:only-child{grid-column:1/-1}
+.kitDetails h3{font-size:18px;margin:5px 0 7px;letter-spacing:-.02em}
+.kitDetails ul{list-style:none;padding:0;margin:0}
+.kitDetails li,.kitSum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px solid #eeeef3}
+.kitDetails b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kitSum{padding:10px;background:#f4f3fc;border-radius:8px;border:0;margin-top:6px}
+.kitFinal{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;align-items:center;padding:13px 0 16px}
+.kitFinal small{display:block;margin-bottom:4px;font-size:13px}
+.kitDialog .note{font-size:13px;line-height:1.35}
+@media(max-width:850px){
+ .kitDetails{grid-template-columns:1fr;gap:4px}.kitInfo img{width:100px;height:76px}
+ #hero h1{font-size:clamp(36px,5.35vw,45px)}
+}
+@media(max-width:680px){
+ #home{font-size:29px}#hero h1{font-size:clamp(26px,8.45vw,47px)}
+ #hero[data-slide="build-hero"] #heroImage{width:100%;object-position:56% 50%}
+ #hero[data-slide="build-hero"]:before{background:linear-gradient(90deg,#0d0825eb,#130d32a3 68%,#12072b40),linear-gradient(0deg,#110c26bc,transparent 58%)}
+ #hero[data-slide="build-hero"] .promo{padding:23px 6% 60px}
+ #inBox{font-size:12px;max-width:235px}
+ #slides{gap:4px;left:5%}#slides button{width:clamp(12px,4vw,22px)}
+ .categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .categories button{padding:7px 1px;font-size:clamp(10px,2.6vw,12px);overflow-wrap:anywhere;line-height:1.18;gap:5px;min-height:70px}
+ .categories [data-filter="cpu"] span,.categories [data-filter="monitor"] span,.categories [data-filter="gpu"] span{font-size:0}
+ .categories [data-filter="cpu"] span:after,.categories [data-filter="gpu"] span:after,.categories [data-filter="monitor"] span:after{content:"CPU";font-size:12px}
+ .categories [data-filter="gpu"] span:after{content:"GPU"}
+ .categories [data-filter="monitor"] span:after{content:"Экран"}.categories [data-filter="monitor"] span:lang(uz):after{content:"Ekran"}
+ .kitDialog #body{padding:0 14px}.kitInfo{gap:10px;font-size:14px;margin:12px 0;line-height:1.35}
+ .kitInfo img{width:77px;height:90px}.kitInfo small{font-size:12px}
+ .switches button{padding:5px 3px;font-size:13px}.switches{margin-bottom:8px}
+ .monitorChoice{display:block;font-size:13px}.monitorChoice select{width:100%;display:block;font-size:13px;margin-top:4px;padding:8px}
+ .kitDetails li,.kitSum{font-size:13px;gap:7px}
+ .kitFinal{gap:6px;padding:9px 0}.kitFinal .price{font-size:clamp(15px,4.2vw,19px);padding:5px}
+ .kitFinal .primary{padding:11px 9px;font-size:14px;white-space:nowrap}
+ .kitFinal .primary svg{display:none}.kitFinal small{font-size:12px}
+ .kitDialog .head{padding:10px 14px}
+}
+@media(max-width:360px){#home{font-size:25px}.step{right:11px;gap:5px}.step button{width:36px;height:36px;min-height:36px}.kitDetails li,.kitSum{font-size:12px}}
+
+.displayPreview{margin:14px 0 5px}.displayPreview img{width:100%;height:157px;object-fit:cover;object-position:center 52%;border-radius:11px}.displayPreview figcaption{font-size:13px;color:var(--muted);text-align:center}
+@media(min-width:1311px) and (max-width:1380px){.categories button{padding-inline:6px}.categories{gap:5px}}
+@media(max-width:680px){.categories [data-filter="monitor"] span:after{content:"Мониторы";font-size:clamp(9px,2.55vw,12px)}.categories [data-filter="monitor"] span:lang(uz):after{content:"Monitorlar"}.displayPreview img{height:140px}#inBox{text-wrap:balance}.displayPreview figcaption{font-size:12px}.kitInfo p{text-wrap:balance}}

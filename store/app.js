@@ -1,6 +1,11 @@
 'use strict'
 // Данные и фотографии статические. Любые пользовательские фильтры применяются локально.
 const labels = {
+  monitor:['Мониторы','Monitorlar'],screen:['Монитор','Monitor'],custom:['Конфигурация Амира','Amir konfiguratsiyasi'],fullKit:['Полный комплект','To‘liq to‘plam'],onlyTower:['Только системный блок','Faqat tizim bloki'],
+  tower:['Системный блок','Tizim bloki'],towerPrice:['За системный блок','Tizim bloki narxi'],kitPrice:['За весь комплект','To‘plam narxi'],devices:['Монитор и периферия','Monitor va qurilmalar'],devicesPrice:['За три устройства','Uchta qurilma narxi'],
+  vat:['Цены примерные. Корпус и память указаны без НДС.','Narxlar taxminiy. Korpus va xotira narxlari QQSsiz.'],illustration:['Фото для примера.','Rasm namuna sifatida berilgan.'],
+  'build-hero':['Полный комплект · 240 Гц','To‘liq to‘plam · 240 Hz'],inBox:['MSI 27″ QHD · Logitech G402 · Bloody B120N','MSI 27″ QHD · Logitech G402 · Bloody B120N'],configure:['Выбрать комплект →','To‘plamni tanlash →'],
+  'build-office':['Для учёбы и работы','O‘qish va ish uchun'],'build-economy':['Игры в Full HD','Full HD o‘yinlar'],'build-gaming':['Для игр в QHD','QHD o‘yinlar'],'build-4k':['Игры в 4K','4K o‘yinlar'],
   all:['Все товары','Barcha tovarlar'], pc:['Готовые ПК','Tayyor kompyuterlar'], cpu:['Процессоры','Protsessorlar'],
   gpu:['Видеокарты','Videokartalar'], ram:['ОЗУ','Tezkor xotira'], ssd:['SSD','SSD'], hdd:['HDD','HDD'],
   mb:['Мат. платы','Ona platalar'], psu:['Блоки питания','Quvvat bloklari'],
@@ -12,7 +17,7 @@ const labels = {
   price:['Любая цена','Barcha narxlar'],upto:['До','Gacha'],sort:['По умолчанию','Tavsiya etilgan'],asc:['Сначала дешевле','Avval arzonlari'],desc:['Сначала дороже','Avval qimmatlari'],
   none:['Ничего не нашли. Попробуйте другую модель или цену.','Hech narsa topilmadi. Model yoki narxni o‘zgartiring.'],
   reset:['Сбросить фильтры','Filtrlarni tozalash'],disclaimer:['Демо магазина. Цены в сумах приведены для примера. Заказы и оплата отключены.','Demo do‘kon. So‘mdagi narxlar taxminiy. Buyurtma va to‘lov qabul qilinmaydi.'],
-  credit:['Фотографии и лицензии','Suratlar va litsenziyalar'],license:['Снимки уменьшены и переведены в WebP, некоторые кадрированы. Фотографии с лицензией CC BY-SA распространяются на исходных условиях. Фото готовых ПК иллюстрируют внешний вид, состав указан отдельно.','Suratlar kichraytirilib WebP formatiga o‘tkazilgan, ba’zilari qirqilgan. CC BY-SA suratlari asl litsenziyada tarqatiladi. Tayyor kompyuter rasmlari namunaviy, tarkib alohida berilgan.'],
+  credit:['Фотографии и лицензии','Suratlar va litsenziyalar'],license:['Снимки уменьшены и переведены в WebP, некоторые кадрированы. Фотографии с лицензией CC BY-SA распространяются на исходных условиях. Фото сборок и мониторов служат иллюстрациями. Точные характеристики указаны в карточках.','Suratlar kichraytirilib WebP formatiga o‘tkazilgan, ba’zilari qirqilgan. CC BY-SA suratlari asl litsenziyada tarqatiladi. Kompyuter va monitor rasmlari namunaviy. Xususiyatlar mahsulot kartasida berilgan.'],
   sum:['сум','so‘m'],close:['Закрыть','Yopish'],remove:['Убрать','Olib tashlash'],comp:['Сравнить','Taqqoslash'],selected:['В сравнении','Tanlangan'],
   other:['Сравнить можно до трёх моделей из одной категории.','Faqat bitta turdagi uchtagacha modelni taqqoslash mumkin.'],
   pick:['Выберите 2–3 товара одной категории с помощью кнопки со столбиками.','Ustunchali tugma orqali bir xil turdagi 2–3 ta mahsulotni tanlang.'],
@@ -25,7 +30,8 @@ const labels = {
   order:['Номер модели','Model raqami'], gen:['Поколение','Avlod'], laptop:['Для ноутбука','Noutbuk uchun'], desktop:['Для ПК','Kompyuter uchun']
 }
 const fields={
- pc:['Процессор|Protsessor','Видеокарта|Videokarta','ОЗУ|Xotira','SSD','Питание|Quvvat'],
+ monitor:['Диагональ|Diagonal','Разрешение|Ekran o‘lchamlari','Частота|Chastota','Матрица|Panel'],
+ pc:['Процессор|Protsessor','Видеокарта|Videokarta','ОЗУ|Xotira','Накопители|Disklar','Питание|Quvvat'],
  gpu:['Видеопамять|Videoxotira','Тип памяти|Xotira turi','Шина|Shina'],
  cpu:['Сокет|Soket','Ядра / потоки|Yadro / oqim','Базовая частота|Asosiy chastota'],
  ram:['Объём|Hajm','Тип|Tur','Скорость|Tezlik'],
@@ -33,15 +39,16 @@ const fields={
  ssd:['Объём|Hajm','Подключение|Ulanish','Формат / протокол|Format / protokol'],
  mb:['Сокет|Soket','Чипсет|Chipset','Память|Xotira'],psu:['Мощность|Quvvat','Формат|Format','Сертификат|Sertifikat']
 }
-const icons={all:'grid',pc:'tower',gpu:'video',cpu:'chip',ram:'stick',ssd:'disk',hdd:'disk',mb:'board',psu:'power'}
-const synonyms={gpu:'gpu видеокарта видео nvidia geforce',cpu:'cpu проц процессор intel',pc:'пк компьютер сборка kompyuter',mb:'motherboard материнская плата',ram:'ram память оперативная оперативка ddr',psu:'psu бп блок питания',ssd:'накопитель диск ssd',hdd:'жесткий диск винчестер hdd'}
-// Нормализация и поиск по всем словам перенесены из двуязычного каталога Techno.
-const normalize = x => x.toLowerCase().replace(/(\d{1,2})(?:[ ‐‑–-]?е)?[ ‐‑–-]*(?:поколени[ея]|avlod)/g,'gen$1x').replace(/ё/g,'е').replace(/(\d)\s+(?=gb|гб|tb|тб|mhz|мгц|ti\b)/g,'$1').replace(/гб/g,'gb').replace(/тб/g,'tb').replace(/(rtx|gtx|rx|ddr|i[3579]|lga)[\s-]+(?=\d)/g,'$1').replace(/[‐‑–-]/g,' ')
+const icons={all:'grid',pc:'tower',monitor:'monitor',gpu:'video',cpu:'chip',ram:'stick',ssd:'disk',hdd:'disk',mb:'board',psu:'power'}
+const synonyms={monitor:'экран дисплей монитор monitor ekran display',gpu:'gpu видеокарта видео nvidia geforce',cpu:'cpu проц процессор intel',pc:'пк компьютер сборка kompyuter',mb:'motherboard материнская плата',ram:'ram память оперативная оперативка ddr',psu:'psu бп блок питания',ssd:'накопитель диск ssd',hdd:'жесткий диск винчестер hdd'}
+// Нормализация и поиск по всем словам перенесены из двуязычного каталога.
+const normalize = x => x.toLowerCase().replace(/(\d{1,2})(?:[ ‐‑–-]?е)?[ ‐‑–-]*(?:поколени[ея]|avlod)/g,'gen$1x').replace(/ё/g,'е').replace(/(\d)\s+(?=gb|гб|tb|тб|mhz|мгц|ti\b)/g,'$1').replace(/(\d)\s*(?:гц|hz)/g,'$1hz').replace(/гб/g,'gb').replace(/тб/g,'tb').replace(/(rtx|gtx|rx|ddr|i[3579]|lga)[\s-]+(?=\d)/g,'$1').replace(/[‐‑–-]/g,' ')
 const generation=p=>p.category==='cpu'?p.id.slice(4).match(/^\d+/)[0].slice(0,-3):''
 function search(items,query='',max=0){
  const words=normalize(query.trim()).split(/\s+/)
  return items.filter(p=>{
-  const s=normalize([p.name,...labels[p.category],synonyms[p.category],...p.specs,p.category==='cpu'?'gen'+generation(p)+'x поколение avlod':''].join(' '))
+  const s=normalize([p.name,...labels[p.category],synonyms[p.category],...p.specs,...(p.keywords||[]),...(p.kit?[...p.kit.tower,...p.kit.extras].map(x=>x.name):[]),p.category==='cpu'?'gen'+generation(p)+'x поколение avlod':''].join(' '))
+  if(p.kit&&words.some(w=>['hdd','ssd'].includes(w))&&!p.kit.tower.some(part=>words.every(w=>normalize(part.name).includes(w))))return false
   return (!max||p.price<=max)&&words.every(w=>s.includes(w))
  })
 }
@@ -75,10 +82,12 @@ if(typeof document!=='undefined')startShop()
 
 function startShop(){
  const $=id=>document.getElementById(id)
- const memory={get(k){try{return localStorage.getItem('techno-demo.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('techno-demo.'+k,v)}catch{}}}
+ const memory={get(k){try{return localStorage.getItem('zor-demo.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('zor-demo.'+k,v)}catch{}}}
  let lang=memory.get('lang')==='uz'?1:0, category='all', facet='', slide=0, compared=[], timer
- const cart=validate(inventory,memory.get('cart'))
- const builds=['pulse','arc','studio'].map(find)
+ const products=Kit.expand(inventory)
+ const cart=validate(products,memory.get('cart'))
+ let lastKit=null
+ const builds=['build-hero','pulse','build-office','arc','build-economy','studio','build-gaming','build-4k'].map(find)
  const t=k=>labels[k][lang]
  const money=n=>n.toLocaleString('ru-RU')+' '+t('sum')
  const asset=id=>'photos/'+id+'.webp'
@@ -86,14 +95,14 @@ function startShop(){
  const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
  const short=p=>p.name.replace(/ (?:CMH32|HX43|KVR|HTS54).*$/,'')
  const field=(p,i)=>{const x=fields[p.category][i].split('|');return x[lang]||x[0]}
- const tag=p=>p.category==='cpu'?(lang?generation(p)+'-avlod':generation(p)+'-е поколение'):p.category==='ram'?t(p.specs[1].includes('SO-DIMM')?'laptop':'desktop'):t(p.category)
+ const tag=p=>p.kit?t('fullKit'):p.category==='monitor'?t('screen')+' · '+p.specs[2]:p.category==='cpu'?(lang?generation(p)+'-avlod':generation(p)+'-е поколение'):p.category==='ram'?t(p.specs[1].includes('SO-DIMM')?'laptop':'desktop'):t(p.category)
  const select=(id,list)=>{
   const e=$(id),old=e.value
   e.innerHTML=list.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')
   if(old)e.value=old
   e.setAttribute('aria-label',list[0][1])
  }
- function find(id){return inventory.find(p=>p.id===id)}
+ function find(id){return products.find(p=>p.id===id)}
  function language(){
   document.documentElement.lang=lang?'uz':'ru'
   $('lang').textContent=lang?'Русский':'O‘zbekcha'
@@ -110,12 +119,14 @@ function startShop(){
  function hero(){
   const p=builds[slide]
   $('heroImage').src=asset(p.id)
+  $('heroImage').alt=t('illustration')+' '+p.name
   $('hero').dataset.slide=p.id
   $('hero').querySelector('h1').textContent=p.name
   $('tag').textContent=t(p.id)
   $('parts').innerHTML=p.specs.slice(0,3).map(x=>'<span>'+x+'</span>').join('')
   $('from').textContent=money(p.price)
-  $('feature').textContent=t('detail')
+  $('inBox').textContent=p.kit?t('inBox').replaceAll(' ','\u00a0').replaceAll('\u00a0·\u00a0',' · '):''
+  $('feature').textContent=t(p.kit?'configure':'detail')
   $('slides').innerHTML=builds.map((x,i)=>'<button data-slide="'+i+'" aria-label="'+x.name+'" aria-pressed="'+(i===slide)+'"></button>').join('')
  }
  function compareButton(p,long=false){
@@ -126,7 +137,7 @@ function startShop(){
   return '<button class="primary" data-add="'+p.id+'" aria-label="'+t('add')+' · '+short(p)+'">'+icon('cart')+t('add')+'</button>'
  }
  function card(p){
-  return '<article class="product"><button data-show="'+p.id+'"><span class="photo"><img alt="" src="'+asset(p.id)+'"></span><span class="meta">'+tag(p)+'</span><strong>'+short(p)+'</strong><span class="spec">'+p.specs.slice(0,3).join(' · ')+'</span><b class="price">'+money(p.price)+'</b></button><div class="buy">'+addButton(p)+compareButton(p)+'</div></article>'
+  return '<article class="product" data-category="'+p.category+'"><button data-show="'+p.id+'"><span class="photo"><img alt="" src="'+asset(p.id)+'"></span><span class="meta">'+tag(p)+'</span><strong>'+short(p)+'</strong><span class="spec">'+p.specs.slice(0,3).join(' · ')+'</span><b class="price">'+money(p.price)+'</b></button><div class="buy">'+addButton(p)+compareButton(p)+'</div></article>'
  }
  function counter(){
   const n=Object.values(cart).reduce((a,b)=>a+b,0)
@@ -135,7 +146,7 @@ function startShop(){
   $('compare').querySelector('b').textContent=compared.length
   $('compare').setAttribute('aria-label',t('compare')+' '+compared.length)
   $('dock').hidden=!compared.length&&!n
-  $('dock').querySelector('button').textContent=compared.length?t('comp')+' · '+compared.length+' →':t('bag')+' · '+money(total(inventory,cart))+' →'
+  $('dock').querySelector('button').textContent=compared.length?t('comp')+' · '+compared.length+' →':t('bag')+' · '+money(total(products,cart))+' →'
  }
  function render(){
   const base=search(inventory,$('q').value,+$('price').value)
@@ -144,7 +155,7 @@ function startShop(){
    return '<button data-filter="'+k+'" aria-pressed="'+(k===category)+'">'+icon(v)+'<span>'+t(k)+'</span><small>'+n+'</small></button>'
   }).join('')
   let list=base.filter(p=>category==='all'||p.category===category)
-  const index={cpu:0,gpu:0,ram:1,pc:2,mb:2}[category]
+  const index={monitor:2,cpu:0,gpu:0,ram:1,pc:2,mb:2}[category]
   const values=index==null?[]:[...new Set(list.map(p=>p.specs[index]))]
   if(!values.includes(facet))facet=''
   $('facets').innerHTML=values.length<2?'':values.map(v=>'<button data-facet="'+v+'" aria-pressed="'+(v===facet)+'">'+v+'</button>').join('')
@@ -164,9 +175,43 @@ function startShop(){
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
  }
+// The catalogue has one card, while each selected kit is a separate cart line.
+ function variantName(p){
+  if(!p.kit)return short(p)
+  return p.name+' · '+(p.towerOnly?t('onlyTower'):p.display.name)
+ }
+ function configure(p){
+  const options=products.filter(x=>x.baseId===p.baseId)
+  const line=x=>'<li><span>'+esc(x.name)+'</span><b>'+money(x.price)+'</b></li>'
+  const subtotal=(name,n)=>'<div class="kitSum"><strong>'+name+'</strong><b>'+money(n)+'</b></div>'
+  const selector='<div class="switches">'+[false,true].map(mode=>'<button data-mode="'+(mode?'tower':'full')+'" aria-pressed="'+(p.towerOnly===mode)+'">'+t(mode?'onlyTower':'fullKit')+'</button>').join('')+'</div>'
+  const displays=options.filter(x=>!x.towerOnly)
+  const select=p.towerOnly?'':'<label class="monitorChoice">'+t('screen')+'<select id="display">'+displays.map(x=>'<option value="'+x.id+'" '+(p.id===x.id?'selected':'')+'>'+x.display.name+' · '+x.display.specs[0]+' · '+x.display.specs[2]+'</option>').join('')+'</select></label>'
+  const hardware='<section><h3>'+t('tower')+'</h3><ul>'+p.kit.tower.map(line).join('')+'</ul>'+subtotal(t('towerPrice'),p.towerPrice)+'<p class="note">'+t('vat')+'</p></section>'
+  const preview=p.display?'<figure class="displayPreview"><img alt="" src="'+asset(p.display.id)+'"><figcaption>'+p.display.specs.join(' · ')+'</figcaption></figure>':''
+  const peripherals=p.towerOnly?'':'<section><h3>'+t('devices')+'</h3><ul>'+p.kit.extras.map(line).join('')+line(p.display)+'</ul>'+subtotal(t('devicesPrice'),p.price-p.towerPrice)+preview+'</section>'
+  const header='<div class="kitInfo"><img src="'+asset(p.baseId)+'" alt=""><div><p class="meta">'+t('custom')+'</p><p>'+p.specs.slice(0,3).join(' · ')+'</p><small>'+t('illustration')+'</small></div></div>'
+  const final='<div class="kitFinal"><div><small>'+t(p.towerOnly?'towerPrice':'kitPrice')+'</small><b class="price" aria-live="polite">'+money(p.price)+'</b></div>'+addButton(p)+'</div>'
+  open(p.name,'<div class="builder">'+header+selector+select+'<div class="kitDetails">'+hardware+peripherals+'</div>'+final+'</div>','details kitDialog')
+  const swap=(variant,focus)=>{
+   const offset=modal.scrollTop
+   configure(variant)
+   modal.scrollTop=offset
+   $('body').querySelector(focus)?.focus({preventScroll:true})
+  }
+  if($('display'))$('display').onchange=e=>swap(find(e.target.value),'#display')
+  $('body').querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
+   if(button.getAttribute('aria-pressed')==='true')return
+   const tower=button.dataset.mode==='tower'
+   if(tower)lastKit=p.id
+   swap(tower?options.find(x=>x.towerOnly):find(lastKit||p.baseId),'[data-mode][aria-pressed=true]')
+  })
+ }
+
  function detail(p){
+  if(p.kit)return configure(p)
   const rows=p.specs.map((x,i)=>'<div><dt>'+field(p,i)+'</dt><dd>'+x+'</dd></div>').join('')
-  open(short(p),'<div class="detail"><img src="'+asset(p.id)+'" alt="'+short(p)+'"><section><p class="meta">'+tag(p)+'</p>'+(p.name!==short(p)?'<p>'+p.name+'</p>':'')+'<dl>'+rows+'</dl>'+(p.category==='pc'?'<p class="note">'+t('sample')+'</p>':'')+'<b class="price">'+money(p.price)+'</b><div class="buy">'+addButton(p)+compareButton(p,true)+'</div></section></div>','details')
+  open(short(p),'<div class="detail"><img src="'+asset(p.id)+'" alt="'+short(p)+'"><section><p class="meta">'+tag(p)+'</p>'+(p.name!==short(p)?'<p>'+p.name+'</p>':'')+'<dl>'+rows+'</dl>'+(p.category==='pc'||p.category==='monitor'?'<p class="note">'+t(p.category==='pc'?'sample':'illustration')+'</p>':'')+'<b class="price">'+money(p.price)+'</b><div class="buy">'+addButton(p)+compareButton(p,true)+'</div></section></div>','details')
  }
  function notify(message){
   $('toast').textContent=message;$('toast').hidden=false
@@ -177,23 +222,23 @@ function startShop(){
   const cards=list.map(p=>'<section><img src="'+asset(p.id)+'" alt=""><h3>'+short(p)+'</h3><dl>'+p.specs.map((x,i)=>'<div class="'+(list.some(o=>o.specs[i]!==x)?'diff':'')+'"><dt>'+field(p,i)+'</dt><dd>'+x+'</dd></div>').join('')+'</dl><b class="price">'+money(p.price)+'</b>'+addButton(p)+'<button class="remove" data-compare="'+p.id+'">'+t('remove')+'</button></section>').join('')
   open(t('compare'),(warn?'<p class="warn">'+t('other')+'</p>':'')+(list.length<2?'<p>'+t('pick')+'</p>':'')+'<div class="compareGrid">'+cards+'</div>'+(list.length<3?'<button data-pick>'+t(list.length?'nextPick':'catalog')+' →</button>':''),'comparison')
  }
- const chosen=()=>inventory.filter(p=>cart[p.id])
+ const chosen=()=>products.filter(p=>cart[p.id])
  const alerts=()=>conflicts(chosen()).map(([k,...models])=>[t(k),...models].join(' · '))
  function basket(){
   const y=modal.open&&modal.className==='basket'?modal.scrollTop:0
-  const lines=chosen().map(p=>'<div class="row"><img src="'+asset(p.id)+'" alt=""><div><strong>'+short(p)+'</strong><p>'+money(p.price)+'</p></div><div class="quantity"><button aria-label="'+t('less')+'" data-down="'+p.id+'">−</button><b>'+cart[p.id]+'</b><button aria-label="'+t('more')+'" data-up="'+p.id+'" '+(cart[p.id]===99?'disabled':'')+'>+</button></div><button data-remove="'+p.id+'" aria-label="'+t('remove')+' '+short(p)+'">×</button></div>').join('')
+  const lines=chosen().map(p=>'<div class="row"><img src="'+asset(p.baseId||p.id)+'" alt=""><div><strong>'+variantName(p)+'</strong><p>'+money(p.price)+'</p></div><div class="quantity"><button aria-label="'+t('less')+'" data-down="'+p.id+'">−</button><b>'+cart[p.id]+'</b><button aria-label="'+t('more')+'" data-up="'+p.id+'" '+(cart[p.id]===99?'disabled':'')+'>+</button></div><button data-remove="'+p.id+'" aria-label="'+t('remove')+' '+short(p)+'">×</button></div>').join('')
   const warnings=alerts()
   const notes=warnings.length?'<div class="warn"><b>'+t('warning')+'</b><ul>'+warnings.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':''
   const scope=chosen().some(p=>p.category==='mb')?'<p class="note">'+t('scope')+'</p>':''
-  open(t('bag'),(lines?lines+notes+scope+'<div class="line total"><strong>'+t('total')+'</strong><b class="price">'+money(total(inventory,cart))+'</b></div><p class="note">'+t('disclaimer')+'</p><button data-save class="primary">'+t('save')+' ↓</button>':'<p>'+t('empty')+'</p>')+'<button data-back>'+t('catalog')+' →</button>','basket')
+  open(t('bag'),(lines?lines+notes+scope+'<div class="line total"><strong>'+t('total')+'</strong><b class="price">'+money(total(products,cart))+'</b></div><p class="note">'+t('disclaimer')+'</p><button data-save class="primary">'+t('save')+' ↓</button>':'<p>'+t('empty')+'</p>')+'<button data-back>'+t('catalog')+' →</button>','basket')
   modal.scrollTop=y
  }
  function save(){
   const date=new Date().toISOString().slice(0,10)
-  const lines=chosen().map(p=>p.name+' ('+p.specs.join(', ')+')\n'+cart[p.id]+' × '+money(p.price)+' = '+money(cart[p.id]*p.price))
-  const text=['TECHNO PC   /   '+t('quote')+'   /   '+date,...lines,t('total')+'   '+money(total(inventory,cart)),...alerts(),t('disclaimer')].join('\r\n\r\n')
+  const lines=chosen().map(p=>(p.kit?variantName(p)+'\n'+Kit.describe(p,lang,money):p.name+' ('+p.specs.join(', ')+')')+'\n'+cart[p.id]+' × '+money(p.price)+' = '+money(cart[p.id]*p.price))
+  const text=['ZoR PC   /   '+t('quote')+'   /   '+date,...lines,t('total')+'   '+money(total(products,cart)),...alerts(),t('disclaimer')].join('\r\n\r\n')
   const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}))
-  const a=document.createElement('a');a.href=url;a.download='Techno-PC-'+date+'.txt'
+  const a=document.createElement('a');a.href=url;a.download='ZoR-PC-'+date+'.txt'
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(url),10000)
  }
@@ -256,7 +301,7 @@ function startShop(){
    const old=cart[id]||0
    change(cart,id,d.remove?-99:d.down?-1:1)
    memory.set('cart',JSON.stringify(cart));counter()
-   if(!d.add||modal.open&&modal.className==='details'){
+   if(!d.add||(modal.open&&modal.classList.contains('details'))){
     basket()
     if(d.up||d.down)$('body').querySelector('[data-'+(d.up?'up':'down')+'="'+id+'"]')?.focus({preventScroll:true})
    }else if(modal.open){
